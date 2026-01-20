@@ -1,0 +1,75 @@
+### Test Dispatch Engine API
+### Note: Install REST Client extension in VS Code to use this file
+
+@baseUrl = http://localhost:3000
+
+### Health Check
+GET {{baseUrl}}
+
+### Dispatch Email Notification
+POST {{baseUrl}}/notifications/dispatch
+Content-Type: application/json
+
+{
+  "recipient": "user@example.com",
+  "channel": "EMAIL",
+  "payload": {
+    "subject": "Welcome to Dispatch Engine!",
+    "message": "Thank you for joining us. We're excited to have you on board.",
+    "template": "welcome"
+  }
+}
+
+### Dispatch SMS Notification
+POST {{baseUrl}}/notifications/dispatch
+Content-Type: application/json
+
+{
+  "recipient": "+1234567890",
+  "channel": "SMS",
+  "payload": {
+    "message": "Your verification code is: 123456"
+  }
+}
+
+### Dispatch Push Notification
+POST {{baseUrl}}/notifications/dispatch
+Content-Type: application/json
+
+{
+  "recipient": "user-device-token-123",
+  "channel": "PUSH",
+  "payload": {
+    "title": "New Message",
+    "body": "You have a new message from John Doe",
+    "icon": "notification-icon.png"
+  }
+}
+
+### Get All Notifications
+GET {{baseUrl}}/notifications
+
+### Get Notification by ID
+# Replace {id} with actual notification ID
+GET {{baseUrl}}/notifications/{id}
+
+### Invalid Request - Missing recipient
+POST {{baseUrl}}/notifications/dispatch
+Content-Type: application/json
+
+{
+  "channel": "EMAIL",
+  "payload": {
+    "subject": "Test"
+  }
+}
+
+### Invalid Request - Invalid channel
+POST {{baseUrl}}/notifications/dispatch
+Content-Type: application/json
+
+{
+  "recipient": "test@example.com",
+  "channel": "INVALID_CHANNEL",
+  "payload": {}
+}
