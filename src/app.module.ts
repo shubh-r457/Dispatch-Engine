@@ -4,6 +4,8 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { NotificationsModule } from './notifications/notifications.module';
+import { RabbitMQModule } from './rabbitmq/rabbitmq.module';
+import { WorkerModule } from './worker/worker.module';
 
 @Module({
   imports: [
@@ -11,7 +13,9 @@ import { NotificationsModule } from './notifications/notifications.module';
       isGlobal: true,
     }),
     PrismaModule,
+    RabbitMQModule,
     NotificationsModule,
+    WorkerModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -178,17 +178,23 @@ npm run test
 
 ```
 src/
-├── main.ts                 # Application entry point
-├── app.module.ts           # Root module
-├── prisma/                 # Database module
+├── main.ts                          # Application entry point
+├── app.module.ts                    # Root module
+├── prisma/                          # Database module (Global)
 │   ├── prisma.module.ts
 │   └── prisma.service.ts
-└── notifications/          # Notifications module
-    ├── notifications.module.ts
-    ├── notifications.controller.ts
-    ├── notifications.service.ts
-    └── dto/
-        └── create-notification.dto.ts
+├── rabbitmq/                        # RabbitMQ module (Global)
+│   ├── rabbitmq.module.ts
+│   └── rabbitmq.service.ts          # Connection, publish, consume logic
+├── notifications/                   # Notifications feature module
+│   ├── notifications.module.ts
+│   ├── notifications.controller.ts  # REST API endpoints
+│   ├── notifications.service.ts     # Business logic & DB operations
+│   └── dto/
+│       └── create-notification.dto.ts
+└── worker/                          # Background worker module
+    ├── worker.module.ts
+    └── worker.service.ts            # Message consumer & processor
 ```
 
 ## 🎓 Learning Tasks Progress
@@ -198,9 +204,18 @@ src/
   - [x] Set up PostgreSQL with Prisma
   - [x] Define Notification Entity
   - [x] Create REST endpoint
-- [ ] Task 2: RabbitMQ Learning & R&D (4 hrs)
-- [ ] Task 3: RabbitMQ Integration: Consumer Layer (1.5 hrs)
-- [ ] Task 4: Resilience & Reliability Setup (1.5 hrs)
+- [x] Task 2: RabbitMQ Learning & R&D (4 hrs)
+  - [x] Understanding message queues and async processing
+  - [x] RabbitMQ concepts: exchanges, queues, routing
+  - [x] Connection management and channel handling
+- [x] Task 3: RabbitMQ Integration: Consumer Layer (1.5 hrs)
+  - [x] Created Worker module to consume messages
+  - [x] Implemented message processing logic
+  - [x] Handle success/failure states with DB updates
+- [x] Task 4: Resilience & Reliability Setup (1.5 hrs)
+  - [x] Dead Letter Exchange (DLX) for failed messages
+  - [x] Automatic retry mechanism with configurable attempts
+  - [x] Message acknowledgment and error handling
 
 ## 🔗 Resources
 
