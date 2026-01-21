@@ -157,6 +157,9 @@ export class RabbitMQService implements OnModuleInit, OnModuleDestroy {
       return;
     }
 
+    // Wait a bit to ensure queues are set up
+    await new Promise(resolve => setTimeout(resolve, 2000));
+
     await this.channelWrapper.addSetup(async (channel: ConfirmChannel) => {
       await channel.consume(
         this.queue,
